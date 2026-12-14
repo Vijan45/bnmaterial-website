@@ -3715,8 +3715,8 @@ html[data-theme='dark'] .theme-toggle .moon-icon {
   position: fixed;
   z-index: -3;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 
@@ -3779,9 +3779,9 @@ html.gl .hero-visual {
 .hero-floor {
   position: absolute;
   z-index: -1;
-  right: -10%;
+  right: 0;
   bottom: 0;
-  left: -10%;
+  left: 0;
   height: 46%;
   overflow: hidden;
   perspective: 520px;

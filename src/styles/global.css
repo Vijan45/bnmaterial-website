@@ -37,7 +37,7 @@
 }
 
 html[data-theme='dark'] {
-  --bg: #0a0d12;
+  --bg: #06080d;
   --bg-soft: #10151c;
   --surface: #121821;
   --surface-2: #171e28;
@@ -3709,6 +3709,253 @@ html[data-theme='dark'] .theme-toggle .moon-icon {
   }
 }
 
+/* ---------- Living WebGL background (see LivingBackground.astro) ---------- */
+
+#living-bg {
+  position: fixed;
+  z-index: -3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+html.gl .ambient-background {
+  display: none;
+}
+
+html.gl body {
+  background: transparent;
+}
+
+html.gl[data-theme='dark'] .section-domains,
+html.gl[data-theme='dark'] .section-principles {
+  background: transparent;
+}
+
+html.gl[data-theme='dark'] .section-scales {
+  background: color-mix(in srgb, var(--bg-soft) 42%, transparent);
+}
+
+html.gl[data-theme='dark'] .section-workflow {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(98, 104, 242, 0.14), transparent 28%),
+    linear-gradient(145deg, rgba(22, 28, 37, 0.62), rgba(6, 8, 13, 0.5) 70%);
+}
+
+html.gl[data-theme='dark'] .section-software {
+  background: rgba(4, 6, 10, 0.52);
+}
+
+html.gl[data-theme='dark'] .site-footer {
+  background:
+    radial-gradient(circle at 15% -20%, rgba(98, 104, 242, 0.18), transparent 36%),
+    linear-gradient(155deg, rgba(21, 27, 36, 0.62), rgba(4, 6, 10, 0.78) 66%);
+}
+
+html.gl[data-theme='dark'] .domain-card,
+html.gl[data-theme='dark'] .principle-card {
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+}
+
+html.gl[data-theme='light'] .section-domains {
+  background: transparent;
+}
+
+html.gl[data-theme='light'] .section-scales,
+html.gl[data-theme='light'] .section-principles {
+  background: color-mix(in srgb, var(--bg-soft) 62%, transparent);
+}
+
+html.gl .hero-visual {
+  background:
+    radial-gradient(circle at 58% 38%, rgba(98, 104, 242, 0.24), transparent 34%),
+    radial-gradient(circle at 18% 82%, rgba(0, 169, 157, 0.16), transparent 26%),
+    linear-gradient(145deg, rgba(26, 32, 42, 0.86), rgba(7, 10, 15, 0.9) 72%);
+}
+
+/* Perspective floor under the hero: a receding grid with a slow scan line. */
+
+.hero-floor {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 46%;
+  overflow: hidden;
+  perspective: 520px;
+  pointer-events: none;
+  mask-image: linear-gradient(to top, black 10%, transparent 92%);
+}
+
+.hero-floor::before {
+  position: absolute;
+  inset: -60% -20% 0;
+  content: '';
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--brand) 42%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--teal) 34%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: rotateX(64deg);
+  transform-origin: 50% 100%;
+  animation: floor-drift 9s linear infinite;
+}
+
+.hero-floor::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  content: '';
+  background: linear-gradient(90deg, transparent, var(--canvas-hot), transparent);
+  box-shadow: 0 0 24px var(--canvas-hot);
+  opacity: 0.7;
+  animation: floor-scan 6s var(--ease) infinite;
+}
+
+@keyframes floor-drift {
+  to {
+    background-position: 0 64px;
+  }
+}
+
+@keyframes floor-scan {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-340px);
+    opacity: 0;
+  }
+}
+
+/* ---------- Duotone icon system (see Icon.astro) ---------- */
+
+.bn-icon {
+  overflow: visible;
+}
+
+.bn-icon .du {
+  fill: currentColor;
+  stroke: none;
+  opacity: 0.2;
+}
+
+.bn-icon .f {
+  fill: currentColor;
+  stroke: none;
+}
+
+.bn-icon .dash {
+  stroke-dasharray: 1.5 2.5;
+}
+
+.bn-icon * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bn-icon .draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+:is(a, button, article, .domain-icon, .step-icon):hover .bn-icon .sp,
+:is(a, button):focus-visible .bn-icon .sp {
+  animation: icon-spin 2.4s linear infinite;
+}
+
+:is(a, button, article, .domain-icon, .step-icon):hover .bn-icon .bob,
+:is(a, button):focus-visible .bn-icon .bob {
+  animation: icon-bob 1.2s ease-in-out infinite;
+}
+
+:is(a, button, article, .domain-icon, .step-icon):hover .bn-icon .tw,
+:is(a, button):focus-visible .bn-icon .tw {
+  animation: icon-twinkle 1.6s ease-in-out infinite;
+}
+
+:is(a, button, article, .domain-icon, .step-icon):hover .bn-icon .slide,
+:is(a, button):focus-visible .bn-icon .slide {
+  animation: icon-slide 1.4s var(--ease) infinite;
+}
+
+:is(a, button, article, .domain-icon, .step-icon):hover .bn-icon .draw,
+:is(a, button):focus-visible .bn-icon .draw {
+  animation: icon-draw 1.6s var(--ease) infinite;
+}
+
+:is(a, button, article, .domain-icon, .step-icon):hover .bn-icon .grow,
+:is(a, button):focus-visible .bn-icon .grow {
+  animation: icon-grow 1.4s ease-in-out infinite;
+}
+
+:is(a, button, article, .domain-icon, .step-icon):hover .bn-icon .flick,
+:is(a, button):focus-visible .bn-icon .flick {
+  animation: icon-flick 1s steps(2) infinite;
+}
+
+@keyframes icon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes icon-bob {
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+@keyframes icon-twinkle {
+  50% {
+    transform: scale(1.5);
+    opacity: 0.55;
+  }
+}
+
+@keyframes icon-slide {
+  0% {
+    transform: translateX(-2px);
+    opacity: 0;
+  }
+  30%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(2px);
+    opacity: 0;
+  }
+}
+
+@keyframes icon-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes icon-grow {
+  50% {
+    transform: scaleY(0.55);
+  }
+}
+
+@keyframes icon-flick {
+  50% {
+    opacity: 0.25;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -3726,5 +3973,9 @@ html[data-theme='dark'] .theme-toggle .moon-icon {
   }
   [data-tilt] {
     transform: none !important;
+  }
+  .hero-floor::before,
+  .hero-floor::after {
+    animation: none !important;
   }
 }

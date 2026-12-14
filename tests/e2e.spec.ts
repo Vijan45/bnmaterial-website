@@ -72,3 +72,25 @@ test('scientific visual system renders and animates without browser errors', asy
   }
   expect(browserErrors).toEqual([]);
 });
+test('dark theme is the default and a light choice is remembered', async ({ page }) => {
+  await page.goto('/');
+  const html = page.locator('html');
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#06080d');
+  await page.locator('.theme-toggle').click();
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  await page.reload();
+  await expect(html).toHaveAttribute('data-theme', 'light');
+});
+test('living background renders or falls back to the ambient layer', async ({ page }) => {
+  await page.goto('/');
+  const hasWebGL = await page.evaluate(() => document.documentElement.classList.contains('gl'));
+  if (hasWebGL) {
+    await expect(page.locator('#living-bg')).toHaveCount(1);
+    await expect(page.locator('#living-bg')).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('.ambient-background')).toBeHidden();
+  } else {
+    await expect(page.locator('#living-bg')).toHaveCount(0);
+    await expect(page.locator('.ambient-background')).toBeAttached();
+  }
+});

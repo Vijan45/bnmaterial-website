@@ -1,4 +1,10 @@
 ---
+/*
+  Duotone icon set on a 24-point grid: 1.6 stroke with round joins, plus one
+  tinted fill layer (.du). Parts marked .sp, .bob, .tw, .slide, .draw, .grow and
+  .flick animate when the surrounding link, button or card is hovered (see
+  global.css). Names are unchanged so existing pages keep working.
+*/
 interface Props {
   name: string;
   size?: number;
@@ -6,7 +12,61 @@ interface Props {
   class?: string;
 }
 
-const { name, size = 24, strokeWidth = 1.7, class: className = '' } = Astro.props;
+const icons: Record<string, string> = {
+  'arrow-down': '<path d="M12 4.5V19"/><path d="m6.5 13.5 5.5 5.5 5.5-5.5"/>',
+  'arrow-right': '<path d="M4.5 12h14.5"/><path d="m13.5 6.5 5.5 5.5-5.5 5.5"/>',
+  'arrow-up-right': '<path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/>',
+  bio:
+    '<g transform="rotate(-38 11 13)"><path class="du" d="M11 9.5h4.5a3.5 3.5 0 0 1 0 7H11Z"/><rect x="3" y="9.5" width="16" height="7" rx="3.5"/><path d="M11 9.5v7"/></g><g class="bob"><circle class="f" cx="18.6" cy="16.4" r="1.1"/><circle class="f" cx="20.6" cy="13.4" r=".8"/><circle class="f" cx="17" cy="19.6" r=".8"/></g>',
+  catalysis:
+    '<path class="du" d="M3 19h18v2.2H3Z"/><path d="M3 19h18"/><path class="dash" d="M4.5 15.5a7.5 7.5 0 0 1 15 0"/><g class="bob"><circle cx="9.6" cy="8.6" r="2"/><circle cx="14.6" cy="7" r="2"/><path d="M11.5 8l1.2-.4"/></g><circle class="f" cx="12" cy="17.4" r="1.2"/>',
+  ceramic:
+    '<path class="du" d="M7.5 10h9v5h-9Z"/><path d="M3 15h18v5H3ZM12 15v5M7.5 15v-5h9v5"/><g class="bob"><path d="M9 7.2c-.9-1.1.9-1.9 0-3.4M12 7.2c-.9-1.1.9-1.9 0-3.4M15 7.2c-.9-1.1.9-1.9 0-3.4"/></g>',
+  check: '<circle class="du" cx="12" cy="12" r="9"/><path d="m8 12.4 2.7 2.7L16.2 9"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  crystal:
+    '<path class="du" d="M12 3 19 7 12 11 5 7Z"/><path d="M12 3 19 7v9l-7 4-7-4V7Z"/><path d="M5 7l7 4 7-4M12 11v9"/><path class="tw" d="M15.8 13.2v2.6M14.5 14.5h2.6"/><circle class="f" cx="12" cy="11" r="1.1"/>',
+  database:
+    '<ellipse class="du" cx="12" cy="6" rx="7.5" ry="3"/><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/><g class="tw"><circle class="f" cx="16.4" cy="17.4" r=".9"/></g>',
+  external:
+    '<rect class="du" x="4" y="7" width="13" height="13" rx="2.5"/><path d="M17 14v3.5a2.5 2.5 0 0 1-2.5 2.5h-8A2.5 2.5 0 0 1 4 17.5v-8A2.5 2.5 0 0 1 6.5 7H10"/><g class="slide"><path d="M13.5 4.5h6v6M19.5 4.5 11 13"/></g>',
+  grain:
+    '<path class="du" d="M8 9.5 14 11.5 12.4 21H6.5l1.2-6Z"/><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9.5 3 8 9.5 3 11.5M8 9.5l6 2 3.5-8.5M14 11.5l7 2M14 11.5 12.4 21M8 9.5l-.3 5.5L3 16"/><g class="tw"><circle class="f" cx="14" cy="11.5" r="1.2"/></g>',
+  junction:
+    '<rect class="du" x="3" y="13" width="9" height="7" rx="1.6"/><rect x="3" y="13" width="18" height="7" rx="1.6"/><path d="M12 13v7"/><path d="M5.8 16.5h3.2M15 16.5h3.2M16.6 14.9v3.2"/><path d="M3 4.5h5.3c2.2 0 2 4 4.2 4H21"/><g class="slide"><circle class="f" cx="16" cy="8.5" r="1.3"/></g>',
+  layers:
+    '<path class="du" d="M12 3 21 7.5 12 12 3 7.5Z"/><path d="M12 3 21 7.5 12 12 3 7.5Z"/><g class="bob"><path d="M3 12l9 4.5 9-4.5"/></g><path d="M3 16.5 12 21l9-4.5"/>',
+  mail:
+    '<rect class="du" x="3" y="5.5" width="18" height="13" rx="3"/><rect x="3" y="5.5" width="18" height="13" rx="3"/><g class="bob"><path d="m3.8 7.4 8.2 6 8.2-6"/></g>',
+  menu: '<path d="M4 7h16M4 12h11M4 17h16"/>',
+  micrograph:
+    '<circle class="du" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><circle cx="9.3" cy="9.8" r="2"/><circle cx="15" cy="9" r="1.4"/><circle cx="13.2" cy="14.6" r="2.3"/><g class="sp"><circle class="dash" cx="13.2" cy="14.6" r="3.8"/></g><path d="M6.3 15.6h2.6"/>',
+  molecular:
+    '<circle class="du" cx="12" cy="12" r="4.6"/><path d="M10.1 10.5 6.8 8.1M14 10.8 17.1 9M11.2 14.4 9.9 17.1"/><circle cx="12" cy="12" r="2.5"/><circle cx="5.4" cy="7.1" r="1.8"/><circle cx="18.6" cy="8.1" r="1.8"/><circle cx="9.1" cy="18.8" r="1.8"/><g class="sp"><ellipse class="dash" cx="12" cy="12" rx="10.2" ry="3.4" transform="rotate(-28 12 12)"/></g>',
+  moon:
+    '<path class="du" d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z"/><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z"/><g class="tw"><path d="M16 3.5v3M14.5 5h3"/></g>',
+  nano:
+    '<path class="du" d="M12.00 3.80L15.81 6.00L15.81 10.40L12.00 12.60L8.19 10.40L8.19 6.00Z"/><path d="M8.19 10.40L12.00 12.60L12.00 17.00L8.19 19.20L4.38 17.00L4.38 12.60ZM15.81 10.40L19.62 12.60L19.62 17.00L15.81 19.20L12.00 17.00L12.00 12.60ZM12.00 3.80L15.81 6.00L15.81 10.40L12.00 12.60L8.19 10.40L8.19 6.00Z"/><g class="tw"><circle class="f" cx="12" cy="12.6" r="1.4"/></g>',
+  polymer:
+    '<path class="du" d="M3 15l4.5-6 4.5 6 4.5-6 4.5 6v4.5H3Z"/><path class="draw" pathLength="1" d="M3 15l4.5-6 4.5 6 4.5-6 4.5 6"/><path class="dash" d="M7.5 9V4M16.5 9V4M12 15v4.5"/><circle class="f" cx="7.5" cy="9" r="1.4"/><circle class="f" cx="16.5" cy="9" r="1.4"/><circle class="f" cx="12" cy="15" r="1.4"/>',
+  process:
+    '<g class="sp"><circle cx="8.6" cy="8.6" r="3.5"/><path d="M8.6 3.2v1.7M8.6 12.3V14M3.2 8.6h1.7M12.3 8.6H14M4.8 4.8 6 6M11.2 11.2l1.2 1.2M12.4 4.8 11.2 6M6 11.2l-1.2 1.2"/></g><circle class="f" cx="8.6" cy="8.6" r="1.2"/><path class="du" d="M12 16h9v4.5h-9Z"/><path d="M12 16h9v4.5h-9ZM12 18.2h9M16.5 11.5v2.4"/><circle class="f flick" cx="16.5" cy="14.6" r=".9"/>',
+  shield:
+    '<path class="du" d="M12 3 19.5 6v5.5c0 4.6-3.1 8.2-7.5 9.5-4.4-1.3-7.5-4.9-7.5-9.5V6Z"/><path d="M12 3 19.5 6v5.5c0 4.6-3.1 8.2-7.5 9.5-4.4-1.3-7.5-4.9-7.5-9.5V6Z"/><path class="draw" pathLength="1" d="m8.7 12 2.3 2.3 4.4-4.6"/>',
+  signal:
+    '<path d="M3 3.5V20h18"/><path class="du" d="M5.5 17h1.8l1.5-8 1.5 8h1.8l1-4 1 4h1.4l1.1-10 1.1 10H20v3H5.5Z"/><path class="draw" pathLength="1" d="M5.5 17h1.8l1.5-8 1.5 8h1.8l1-4 1 4h1.4l1.1-10 1.1 10H20"/>',
+  solar:
+    '<path class="du" d="M7 12.5h13l-2.2 7.5H4.8Z"/><path d="M7 12.5h13l-2.2 7.5H4.8Z"/><path d="M6 16.3h13M13 12.5l-1.1 7.5"/><circle cx="7" cy="5.6" r="2.2"/><g class="sp"><path d="M7 1.6v.8M7 8.8v.8M3 5.6h.8M10.2 5.6h.8M4.2 2.8l.5.5M9.3 7.9l.5.5M9.8 2.8l-.5.5M4.7 7.9l-.5.5"/></g><path class="draw" pathLength="1" d="M16.5 2.8 14.6 6h3l-1.9 3.2"/>',
+  spectra:
+    '<rect class="du" x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 8h18"/><circle class="f" cx="5.6" cy="6" r=".6"/><circle class="f" cx="7.6" cy="6" r=".6"/><path class="draw" pathLength="1" d="M5.5 17.5h2l1.5-5 1.5 5h1.2l1.6-7 1.6 7h3.6"/>',
+  sun:
+    '<circle class="du" cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="4"/><g class="sp"><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></g>',
+  thermal:
+    '<path d="M6.5 14.4V5a2.2 2.2 0 0 1 4.4 0v9.4a3.7 3.7 0 1 1-4.4 0Z"/><circle class="f" cx="8.7" cy="17.4" r="1.7"/><path class="grow" d="M8.7 15.6V9" style="transform-origin:50% 100%"/><path class="du" d="M13.5 6h1.6c2.3 0 1.8 6 3.8 6s1.4 6 2.6 6V20h-8Z"/><path class="draw" pathLength="1" d="M13.5 6h1.6c2.3 0 1.8 6 3.8 6s1.4 6 2.6 6"/>',
+};
+
+const { name, size = 24, strokeWidth = 1.6, class: className = '' } = Astro.props;
+const markup = icons[name] ?? '';
 ---
 
 <svg
@@ -19,323 +79,7 @@ const { name, size = 24, strokeWidth = 1.7, class: className = '' } = Astro.prop
   stroke-linecap="round"
   stroke-linejoin="round"
   aria-hidden="true"
-  class={className}
->
-  {
-    name === 'arrow-up-right' && (
-      <>
-        <>
-          <path d="M7 17 17 7" />
-          <path d="M8 7h9v9" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'arrow-right' && (
-      <>
-        <>
-          <path d="M5 12h14" />
-          <path d="m14 7 5 5-5 5" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'arrow-down' && (
-      <>
-        <>
-          <path d="M12 4v16" />
-          <path d="m7 15 5 5 5-5" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'menu' && (
-      <>
-        <>
-          <path d="M4 7h16" />
-          <path d="M4 12h16" />
-          <path d="M4 17h16" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'close' && (
-      <>
-        <>
-          <path d="m6 6 12 12" />
-          <path d="m18 6-12 12" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'sun' && (
-      <>
-        <>
-          <circle cx="12" cy="12" r="3.5" />
-          <path d="M12 2v2" />
-          <path d="M12 20v2" />
-          <path d="m4.93 4.93 1.42 1.42" />
-          <path d="m17.66 17.66 1.41 1.41" />
-          <path d="M2 12h2" />
-          <path d="M20 12h2" />
-          <path d="m6.34 17.66-1.41 1.41" />
-          <path d="m19.07 4.93-1.41 1.42" />
-        </>
-      </>
-    )
-  }
-  {name === 'moon' && <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z" />}
-  {
-    name === 'crystal' && (
-      <>
-        <>
-          <path d="m12 2 7 5-2.6 9.2L12 22l-4.4-5.8L5 7l7-5Z" />
-          <path d="m5 7 7 4 7-4" />
-          <path d="m12 11-4.4 5.2" />
-          <path d="m12 11 4.4 5.2" />
-          <path d="M12 2v9" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'molecular' && (
-      <>
-        <>
-          <circle cx="6" cy="7" r="2.2" />
-          <circle cx="18" cy="6" r="2.2" />
-          <circle cx="15" cy="18" r="2.2" />
-          <circle cx="5" cy="17" r="1.7" />
-          <path d="m8.1 6.8 7.7-.6" />
-          <path d="m16.8 8  -1.1 7.8" />
-          <path d="m12.9 17.8-6.2-.6" />
-          <path d="m6.4 9.1-1 6.2" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'junction' && (
-      <>
-        <>
-          <path d="M3 5h7v14H3z" />
-          <path d="M14 5h7v14h-7z" />
-          <path d="M10 8h4" />
-          <path d="M10 12h4" />
-          <path d="M10 16h4" />
-          <path d="m5.5 9 2-2" />
-          <path d="m16.5 17 2-2" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'solar' && (
-      <>
-        <>
-          <circle cx="6" cy="6" r="2.5" />
-          <path d="M6 1v1" />
-          <path d="M6 10v1" />
-          <path d="M1 6h1" />
-          <path d="M10 6h1" />
-          <path d="m2.5 2.5.8.8" />
-          <path d="m8.7 8.7.8.8" />
-          <path d="m9.5 2.5-.8.8" />
-          <path d="m3.3 8.7-.8.8" />
-          <path d="m11 13 9-3-3 11-2.3-5.7L11 13Z" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'bio' && (
-      <>
-        <>
-          <path d="M12 21c4-4.1 7-7.1 7-11a4 4 0 0 0-7-2.6A4 4 0 0 0 5 10c0 3.9 3 6.9 7 11Z" />
-          <path d="M8.3 13h2l1-3 1.6 6 1.1-3h1.7" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'ceramic' && (
-      <>
-        <>
-          <path d="M4 4h16l-2 7H6L4 4Z" />
-          <path d="m6 11 2 9h8l2-9" />
-          <path d="M8 7h8" />
-          <path d="M9 15h6" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'polymer' && (
-      <>
-        <>
-          <path d="M3 12c2.2-5.4 5.1-5.4 7.3 0s5.1 5.4 7.3 0S20 6.6 21 9" />
-          <circle cx="3" cy="12" r="1" />
-          <circle cx="10.3" cy="12" r="1" />
-          <circle cx="17.6" cy="12" r="1" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'nano' && (
-      <>
-        <>
-          <path d="m12 2 8 4.5v9L12 20l-8-4.5v-9L12 2Z" />
-          <path d="m4 6.5 8 4.5 8-4.5" />
-          <path d="M12 11v9" />
-          <circle cx="12" cy="11" r="2.2" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'grain' && (
-      <>
-        <>
-          <path d="M3 4h6l3 4-2 5-5 1-2-4V4Z" />
-          <path d="m9 4 5-2 5 3 2 5-4 4-7-1" />
-          <path d="m5 14 5-1 4 3-1 6H7l-2-8Z" />
-          <path d="m14 16 3-2 4 2-1 6h-7" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'catalysis' && (
-      <>
-        <>
-          <path d="M6 3v6l-3 7a3.5 3.5 0 0 0 3.2 5h11.6a3.5 3.5 0 0 0 3.2-5l-3-7V3" />
-          <path d="M5 15h14" />
-          <path d="M9 3h6" />
-          <circle cx="9" cy="17.5" r=".8" />
-          <circle cx="14" cy="18.5" r="1" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'signal' && (
-      <>
-        <>
-          <path d="M3 18V6" />
-          <path d="M7 18v-4" />
-          <path d="M11 18V9" />
-          <path d="M15 18V4" />
-          <path d="M19 18v-7" />
-          <path d="M2 18h20" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'process' && (
-      <>
-        <>
-          <rect x="3" y="4" width="7" height="7" rx="1" />
-          <rect x="14" y="13" width="7" height="7" rx="1" />
-          <path d="M10 7.5h4a3 3 0 0 1 3 3V13" />
-          <path d="m14 10 3 3 3-3" />
-          <path d="M14 16.5h-4a3 3 0 0 1-3-3V11" />
-          <path d="m10 14-3-3-3 3" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'spectra' && (
-      <>
-        <>
-          <path d="M3 18h18" />
-          <path d="M4 16c2-1 2.6-9 4.3-9s2.2 8 3.8 8 2.1-12 3.8-12 1.9 11 4.1 12" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'micrograph' && (
-      <>
-        <>
-          <circle cx="7" cy="7" r="3" />
-          <circle cx="16.5" cy="6.5" r="2" />
-          <circle cx="15" cy="16" r="4" />
-          <circle cx="5.5" cy="17" r="1.5" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'thermal' && (
-      <>
-        <>
-          <path d="M9 4a3 3 0 0 1 6 0v9.2a5 5 0 1 1-6 0V4Z" />
-          <path d="M12 7v9" />
-          <circle cx="12" cy="17" r="1.8" />
-        </>
-      </>
-    )
-  }
-  {name === 'check' && <path d="m5 12 4 4L19 6" />}
-  {
-    name === 'layers' && (
-      <>
-        <>
-          <path d="m12 2 9 5-9 5-9-5 9-5Z" />
-          <path d="m3 12 9 5 9-5" />
-          <path d="m3 17 9 5 9-5" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'database' && (
-      <>
-        <>
-          <ellipse cx="12" cy="5" rx="8" ry="3" />
-          <path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5" />
-          <path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'shield' && (
-      <>
-        <>
-          <path d="M12 2 20 5v6c0 5-3.4 8.8-8 11-4.6-2.2-8-6-8-11V5l8-3Z" />
-          <path d="m8.5 12 2.2 2.2 4.8-5" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'mail' && (
-      <>
-        <>
-          <rect x="3" y="5" width="18" height="14" rx="2" />
-          <path d="m4 7 8 6 8-6" />
-        </>
-      </>
-    )
-  }
-  {
-    name === 'external' && (
-      <>
-        <>
-          <path d="M13 5h6v6" />
-          <path d="m19 5-8 8" />
-          <path d="M17 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5" />
-        </>
-      </>
-    )
-  }
-</svg>
+  focusable="false"
+  class:list={['bn-icon', className]}
+  set:html={markup}
+/>

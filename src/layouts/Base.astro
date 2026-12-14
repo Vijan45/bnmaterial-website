@@ -399,7 +399,11 @@ const jsonLd = [
         const readPalette = () => {
           const styles = getComputedStyle(root);
           const value = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
-          palette = [value('--canvas-hot', '#35d5c8'), value('--canvas-node', '#8990ff'), '#eda928'];
+          palette = [
+            value('--canvas-hot', '#35d5c8'),
+            value('--canvas-node', '#8990ff'),
+            '#eda928',
+          ];
         };
         const spawn = (particle) => {
           particle.x = random() * width;
